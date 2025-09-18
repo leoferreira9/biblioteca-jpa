@@ -1,7 +1,9 @@
 package modelo;
 
 import javax.persistence.*;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 @Entity
 public class Pedido {
@@ -14,6 +16,9 @@ public class Pedido {
 
     @ManyToOne
     private Cliente cliente;
+
+    @OneToMany(mappedBy = "pedido")
+    private List<ItemPedido> itens = new ArrayList<>();
 
     public Pedido(){
         this(new Date());
@@ -45,5 +50,20 @@ public class Pedido {
 
     public void setCliente(Cliente cliente) {
         this.cliente = cliente;
+    }
+
+    public List<ItemPedido> getItens() {
+        return itens;
+    }
+
+    public void setItens(List<ItemPedido> itens) {
+        this.itens = itens;
+    }
+
+    public void adicionarItem(ItemPedido item){
+        if(item != null && !itens.contains(item)){
+            itens.add(item);
+            item.setPedido(this);
+        }
     }
 }
