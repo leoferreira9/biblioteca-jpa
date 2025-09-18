@@ -1,8 +1,8 @@
 package modelo;
 
 import javax.persistence.*;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 @Entity
@@ -12,19 +12,21 @@ public class Pedido {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Date data;
+    @Column(nullable = false)
+    private LocalDateTime data;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "cliente_id", nullable = false)
     private Cliente cliente;
 
-    @OneToMany(mappedBy = "pedido")
+    @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ItemPedido> itens = new ArrayList<>();
 
     public Pedido(){
-        this(new Date());
+        this(LocalDateTime.now());
     }
 
-    public Pedido(Date data){
+    public Pedido(LocalDateTime data){
         this.data = data;
     }
 
@@ -36,11 +38,11 @@ public class Pedido {
         this.id = id;
     }
 
-    public Date getData() {
+    public LocalDateTime getData() {
         return data;
     }
 
-    public void setData(Date data) {
+    public void setData(LocalDateTime data) {
         this.data = data;
     }
 
@@ -64,6 +66,13 @@ public class Pedido {
         if(item != null && !itens.contains(item)){
             itens.add(item);
             item.setPedido(this);
+        }
+    }
+
+    public void removerItem(ItemPedido item){
+        if(item != null && itens.contains(item)){
+            itens.remove(item);
+            item.setPedido(null);
         }
     }
 }
