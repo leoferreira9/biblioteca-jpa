@@ -1,6 +1,7 @@
 package modelo;
 
 import javax.persistence.*;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,18 +12,21 @@ public class Livro {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, length = 200)
     private String titulo;
 
+    @Column(nullable = false, length = 120)
     private String autor;
 
-    private Double preco;
+    @Column(nullable = false, precision = 15, scale = 2)
+    private BigDecimal preco;
 
     @OneToMany(mappedBy = "livro")
     private List<ItemPedido> itens = new ArrayList<>();
 
     public Livro(){}
 
-    public Livro(String titulo, String autor, Double preco){
+    public Livro(String titulo, String autor, BigDecimal preco){
         this.titulo = titulo;
         this.autor = autor;
         this.preco = preco;
@@ -52,11 +56,11 @@ public class Livro {
         this.autor = autor;
     }
 
-    public Double getPreco() {
+    public BigDecimal getPreco() {
         return preco;
     }
 
-    public void setPreco(Double preco) {
+    public void setPreco(BigDecimal preco) {
         this.preco = preco;
     }
 
@@ -72,6 +76,13 @@ public class Livro {
         if(item != null && !itens.contains(item)){
             itens.add(item);
             item.setLivro(this);
+        }
+    }
+
+    public void removerItem(ItemPedido item){
+        if(item != null && itens.contains(item)){
+            itens.remove(item);
+            item.setLivro(null);
         }
     }
 }
