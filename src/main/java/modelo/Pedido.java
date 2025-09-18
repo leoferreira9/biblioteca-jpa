@@ -1,9 +1,6 @@
 package modelo;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import javax.persistence.*;
 import java.util.Date;
 
 @Entity
@@ -14,6 +11,9 @@ public class Pedido {
     private Long id;
 
     private Date data;
+
+    @ManyToOne
+    private Cliente cliente;
 
     public Pedido(){
         this(new Date());
@@ -37,5 +37,13 @@ public class Pedido {
 
     public void setData(Date data) {
         this.data = data;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
     }
 }

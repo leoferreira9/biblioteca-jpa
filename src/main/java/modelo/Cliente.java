@@ -1,9 +1,8 @@
 package modelo;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import javax.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Cliente {
@@ -17,6 +16,9 @@ public class Cliente {
     private String email;
 
     public Cliente(){}
+
+    @OneToMany(mappedBy = "cliente")
+    private List<Pedido> pedidos = new ArrayList<>();
 
     public Cliente(String nome, String email){
         this.nome = nome;
@@ -45,5 +47,20 @@ public class Cliente {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public List<Pedido> getPedidos() {
+        return pedidos;
+    }
+
+    public void setPedidos(List<Pedido> pedidos) {
+        this.pedidos = pedidos;
+    }
+
+    public void adicionarPedido(Pedido pedido){
+        if(pedido != null && !pedidos.contains(pedido)){
+            pedidos.add(pedido);
+            pedido.setCliente(this);
+        }
     }
 }
