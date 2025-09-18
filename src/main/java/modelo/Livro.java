@@ -1,9 +1,8 @@
 package modelo;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import javax.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Livro {
@@ -17,6 +16,9 @@ public class Livro {
     private String autor;
 
     private Double preco;
+
+    @OneToMany(mappedBy = "livro")
+    private List<ItemPedido> itens = new ArrayList<>();
 
     public Livro(){}
 
@@ -56,5 +58,20 @@ public class Livro {
 
     public void setPreco(Double preco) {
         this.preco = preco;
+    }
+
+    public List<ItemPedido> getItens() {
+        return itens;
+    }
+
+    public void setItens(List<ItemPedido> itens) {
+        this.itens = itens;
+    }
+
+    public void adicionarItem(ItemPedido item){
+        if(item != null && !itens.contains(item)){
+            itens.add(item);
+            item.setLivro(this);
+        }
     }
 }
