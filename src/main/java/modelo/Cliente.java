@@ -11,8 +11,10 @@ public class Cliente {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, length = 120)
     private String nome;
 
+    @Column(nullable = false, unique = true, length = 120)
     private String email;
 
     public Cliente(){}
@@ -61,6 +63,13 @@ public class Cliente {
         if(pedido != null && !pedidos.contains(pedido)){
             pedidos.add(pedido);
             pedido.setCliente(this);
+        }
+    }
+
+    public void removerPedido(Pedido pedido){
+        if(pedido != null && pedidos.contains(pedido)){
+            pedidos.remove(pedido);
+            pedido.setCliente(null);
         }
     }
 }
