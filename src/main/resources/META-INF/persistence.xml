@@ -6,14 +6,17 @@
 
     <persistence-unit name="biblioteca-jpa">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>modelo.Livro</class>
+        <class>modelo.Cliente</class>
+        <class>modelo.Pedido</class>
+        <class>modelo.ItemPedido</class>
 
         <properties>
             <!-- Configurações MySQL -->
             <property name="javax.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
-            <property name="javax.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/biblioteca_jpa?createDatabaseIfNotExist=true&amp;serverTimezone=UTC"/>
-            <!-- Insira seu Usuário e Senha -->
-            <property name="javax.persistence.jdbc.user" value=""/>
-            <property name="javax.persistence.jdbc.password" value=""/>
+            <property name="javax.persistence.jdbc.url" value="${db.url}"/>
+            <property name="javax.persistence.jdbc.user" value="${db.user}"/>
+            <property name="javax.persistence.jdbc.password" value="${db.password}"/>
 
             <!-- Opções Hibernate -->
             <property name="hibernate.dialect" value="org.hibernate.dialect.MySQL8Dialect"/>
