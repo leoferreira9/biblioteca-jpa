@@ -1,6 +1,7 @@
 package modelo;
 
 import javax.persistence.*;
+import java.math.BigDecimal;
 
 @Entity
 public class ItemPedido {
@@ -8,21 +9,25 @@ public class ItemPedido {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private int quantidade = 0;
 
-    private Double preco = 0.0;
+    @Column(nullable = false, precision = 15, scale = 2)
+    private BigDecimal precoUnitario = BigDecimal.ZERO;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "pedido_id", nullable = false)
     private Pedido pedido;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "livro_id", nullable = false)
     private Livro livro;
 
     public ItemPedido(){}
 
     public ItemPedido(int quantidade, Pedido pedido, Livro livro){
         this.quantidade = quantidade;
-        this.preco = livro.getPreco();
+        this.precoUnitario = livro.getPreco();
         this.pedido = pedido;
         this.livro = livro;
     }
@@ -43,12 +48,12 @@ public class ItemPedido {
         this.quantidade = quantidade;
     }
 
-    public Double getPreco() {
-        return preco;
+    public BigDecimal getPrecoUnitario() {
+        return precoUnitario;
     }
 
-    public void setPreco(Double preco) {
-        this.preco = preco;
+    public void setPrecoUnitario(BigDecimal precoUnitario) {
+        this.precoUnitario = precoUnitario;
     }
 
     public Pedido getPedido() {
