@@ -3,7 +3,7 @@ package infra;
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
 import javax.persistence.Persistence;
-import java.io.FileInputStream;
+
 import java.util.Properties;
 
 public class JPAUtil {
@@ -12,10 +12,11 @@ public class JPAUtil {
     static {
         try {
             Properties prop = new Properties();
-            prop.load(new FileInputStream("db.properties"));
+            prop.load(JPAUtil.class.getClassLoader().getResourceAsStream("db.properties"));
             emf = Persistence.createEntityManagerFactory("biblioteca-jpa", prop);
         } catch (Exception e){
             e.printStackTrace();
+            throw new RuntimeException("Erro ao inicializar EntityManagerFactory", e);
         }
     }
 

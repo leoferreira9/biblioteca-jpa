@@ -38,4 +38,4 @@ build/
 .DS_Store
 
 # Arquivo com credenciais reais
-db.properties
+src/main/resources/db.properties
