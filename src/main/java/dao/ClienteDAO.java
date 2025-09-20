@@ -23,7 +23,6 @@ public class ClienteDAO {
 
     public void removerCliente(EntityManager em, Long id){
         Cliente cliente = em.find(Cliente.class, id);
-
         if(cliente != null){
             em.remove(cliente);
         } else {
