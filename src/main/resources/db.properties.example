@@ -1,0 +1,3 @@
+javax.persistence.jdbc.url=jdbc:mysql://localhost:3306/biblioteca_jpa?createDatabaseIfNotExist=true&serverTimezone=UTC
+javax.persistence.jdbc.user=SEU_USUARIO
+javax.persistence.jdbc.password=SUA_SENHA
