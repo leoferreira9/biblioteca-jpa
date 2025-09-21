@@ -8,7 +8,7 @@ import java.util.List;
 
 public class LivroDAO {
 
-    public void cadastrarLivro(EntityManager em, Livro livro){
+    public void cadastrar(EntityManager em, Livro livro){
         em.persist(livro);
     }
 
@@ -16,12 +16,12 @@ public class LivroDAO {
         return em.find(Livro.class, id);
     }
 
-    public List<Livro> listarLivros(EntityManager em){
+    public List<Livro> listarTodos(EntityManager em){
         TypedQuery<Livro> livros = em.createQuery("SELECT l FROM Livro l", Livro.class);
         return livros.getResultList();
     }
 
-    public void removerLivro(EntityManager em, Long id){
+    public void remover(EntityManager em, Long id){
         Livro livro = em.find(Livro.class, id);
         if(livro != null){
             em.remove(livro);

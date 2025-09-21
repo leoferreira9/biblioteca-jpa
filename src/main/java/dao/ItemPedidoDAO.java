@@ -8,7 +8,7 @@ import java.util.List;
 
 public class ItemPedidoDAO {
 
-    public void cadastrarItemPedido(EntityManager em, ItemPedido itemPedido){
+    public void cadastrar(EntityManager em, ItemPedido itemPedido){
         em.persist(itemPedido);
     }
 
@@ -16,12 +16,12 @@ public class ItemPedidoDAO {
         return em.find(ItemPedido.class, id);
     }
 
-    public List<ItemPedido> listarItensPedidos(EntityManager em){
+    public List<ItemPedido> listarTodos(EntityManager em){
         TypedQuery<ItemPedido> query = em.createQuery("SELECT ip From ItemPedido ip", ItemPedido.class);
         return query.getResultList();
     }
 
-    public void removerItemPedido(EntityManager em, Long id){
+    public void remover(EntityManager em, Long id){
         ItemPedido itemPedido = em.find(ItemPedido.class, id);
         if(itemPedido != null){
             em.remove(itemPedido);
